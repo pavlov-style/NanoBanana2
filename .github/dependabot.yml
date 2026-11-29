@@ -1,0 +1,28 @@
+# ライブラリと GitHub Actions の新しいバージョンを確認し、更新のプルリクエストを自動で作ります
+version: 2
+updates:
+  # Gradle（libs.versions.toml のライブラリ・プラグイン）
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    groups:
+      # AndroidX のライブラリはまとめて 1 つのプルリクエストにする
+      androidx:
+        patterns:
+          - "androidx.*"
+      test-libraries:
+        patterns:
+          - "junit*"
+          - "androidx.test*"
+
+  # GitHub Actions（.github/workflows のアクション）
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Asia/Tokyo

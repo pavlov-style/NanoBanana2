@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+/app/build/
+/captures
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+
+# ローカル設定（SDK のパスなど）
+local.properties
+
+# 署名鍵・秘密情報（絶対にコミットしない）
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# Claude Code（個人用の設定はコミットしない）
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log

@@ -1,0 +1,6 @@
+<resources>
+    <!-- TODO: テンプレートから作成したら、アプリ名を変更してください -->
+    <string name="app_name">Template App</string>
+    <string name="hello">Hello, Pavlov Project!</string>
+    <string name="version_format">バージョン %1$s</string>
+</resources>

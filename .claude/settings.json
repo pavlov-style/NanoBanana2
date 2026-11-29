@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(adb devices:*)",
+      "Bash(adb logcat:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(adb install:*)",
+      "Bash(adb uninstall:*)"
+    ],
+    "deny": [
+      "Read(./local.properties)",
+      "Read(./keystore.properties)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./**/google-services.json)",
+      "Edit(./gradle/wrapper/**)"
+    ]
+  }
+}

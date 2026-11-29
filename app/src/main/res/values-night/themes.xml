@@ -1,0 +1,6 @@
+<resources>
+    <!-- ダークモード用のテーマ。必要に応じて色を上書きします -->
+    <style name="Base.Theme.App" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+    </style>
+</resources>

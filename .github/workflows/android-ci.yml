@@ -1,0 +1,37 @@
+# プッシュ・プルリクエストのたびに自動でビルドとテストを行います
+name: Android CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ソースを取得
+        uses: actions/checkout@v4
+
+      - name: JDK 17 をセットアップ
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Gradle をセットアップ
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: gradlew に実行権限を付与
+        run: chmod +x gradlew
+
+      - name: ビルド・単体テスト・Lint
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug
+
+      - name: デバッグ APK を保存
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
