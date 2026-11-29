@@ -1,6 +1,61 @@
 <resources>
-    <!-- TODO: テンプレートから作成したら、アプリ名を変更してください -->
-    <string name="app_name">Template App</string>
-    <string name="hello">Hello, Pavlov Project!</string>
+    <string name="app_name">そだてて勉強</string>
     <string name="version_format">バージョン %1$s</string>
+
+    <!-- キャラクター -->
+    <string name="chara_otter">ラッコ</string>
+    <string name="chara_capybara">カピバラ</string>
+    <string name="chara_redpanda">レッサーパンダ</string>
+    <string name="chara_dolphin">イルカ</string>
+
+    <!-- 成長段階の名前（段階1〜5の順） -->
+    <string-array name="stage_names">
+        <item>あかちゃん</item>
+        <item>ちびっこ</item>
+        <item>こども</item>
+        <item>がくせい</item>
+        <item>はかせ</item>
+    </string-array>
+    <string name="stage_format">段階 %1$d / %2$d：%3$s</string>
+    <string name="chara_image_description">%1$s（%2$s）</string>
+
+    <!-- 時間の表示 -->
+    <string name="duration_hours_minutes">%1$d時間%2$d分</string>
+    <string name="duration_minutes">%1$d分</string>
+    <string name="next_stage_format">次の成長まで あと %1$s</string>
+    <string name="max_stage_reached">最高段階に到達しました！</string>
+    <string name="total_format">合計勉強時間　%1$s</string>
+
+    <!-- メイン画面 -->
+    <string name="add_record">勉強を記録する</string>
+    <string name="change_character">キャラを変える</string>
+    <string name="recent_records">最近の記録</string>
+    <string name="no_records">まだ記録がありません。勉強したら記録してキャラを育てよう！</string>
+    <string name="record_date_pattern" translatable="false">M/d(E) H:mm</string>
+    <string name="record_line_format">%1$s　%2$s</string>
+    <string name="record_no_subject">勉強</string>
+    <string name="delete_hint">記録を長押しすると削除できます</string>
+
+    <!-- 記録ダイアログ -->
+    <string name="dialog_add_title">勉強を記録</string>
+    <string name="input_minutes">勉強した時間（分）</string>
+    <string name="input_subject">科目・メモ（任意）</string>
+    <string name="error_minutes">1〜1440分の範囲で入力してください</string>
+    <string name="save">記録する</string>
+    <string name="cancel">キャンセル</string>
+    <string name="record_saved">%1$s 記録しました</string>
+
+    <!-- 削除 -->
+    <string name="dialog_delete_title">記録を削除しますか？</string>
+    <string name="dialog_delete_message">%1$s の記録を削除します。キャラの成長も戻ることがあります。</string>
+    <string name="delete">削除</string>
+
+    <!-- 成長 -->
+    <string name="grow_title">成長しました！</string>
+    <string name="grow_message">%1$sが「%2$s」に成長しました！この調子でがんばろう。</string>
+    <string name="ok">OK</string>
+
+    <!-- キャラ選択画面 -->
+    <string name="select_title">育てるキャラを選んでね</string>
+    <string name="select_message">勉強した時間に応じて、5段階に成長します。キャラを変えても成長はそのまま引き継がれます。</string>
 </resources>
