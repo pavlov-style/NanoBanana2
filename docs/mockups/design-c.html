@@ -1,0 +1,116 @@
+<title>そだてて勉強 冒険マップ案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* レイアウト：Stitch が出力した4画面のスクリーンショットを端末枠に入れて並べ、枠内でスクロールして全体を見られるようにする */
+:root {
+  --page: #EAF6EF;
+  --frame: #1F2A37;
+  --surface: #FFFFFF;
+  --ink: #18242F;
+  --ink-soft: #5B6875;
+  --line: #D6E4DC;
+  --green: #16A34A;
+  --amber: #F59E0B;
+  --warn-bg: #FFF4DB;
+  --warn-ink: #7A4B00;
+  --f: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0F1714; --frame: #000000; --surface: #1A2420; --ink: #E4EEE9; --ink-soft: #9DAEA6; --line: #2C3A34;
+  --green: #4ADE80; --amber: #FBBF24; --warn-bg: #3A2E14; --warn-ink: #F5D58A; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #0F1714; --frame: #000000; --surface: #1A2420; --ink: #E4EEE9; --ink-soft: #9DAEA6; --line: #2C3A34;
+  --green: #4ADE80; --amber: #FBBF24; --warn-bg: #3A2E14; --warn-ink: #F5D58A; color-scheme: dark; }
+
+body { background: var(--page); color: var(--ink); font-family: var(--f); font-weight: 500; }
+.wrap { max-width: 1360px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.intro { display: grid; gap: 10px; max-width: 48rem; margin-bottom: 28px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--green); font-weight: 700; }
+h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 900; margin: 0; text-wrap: balance; }
+.intro p { margin: 0; line-height: 1.8; color: var(--ink-soft); font-size: 15px; }
+.tool { display: inline-flex; gap: 6px; align-items: center; width: fit-content; font-size: 12px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--ink-soft); }
+.tool b { color: var(--ink); }
+
+.phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; }
+figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+figcaption { font-size: 13px; color: var(--ink-soft); text-align: center; line-height: 1.6; max-width: 300px; }
+figcaption b { color: var(--ink); display: block; font-size: 15px; }
+.phone { box-sizing: border-box; width: 300px; max-width: 100%; height: 640px; border-radius: 42px; border: 10px solid var(--frame);
+  background: #fff; overflow: hidden; box-shadow: 0 20px 40px -24px rgba(10,40,25,.45); position: relative; }
+.phone .scroll { height: 100%; overflow-y: auto; scrollbar-width: none; }
+.phone .scroll::-webkit-scrollbar { display: none; }
+.phone img { display: block; width: 100%; height: auto; }
+.phone .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 700;
+  background: rgba(20,30,40,.72); color: #fff; padding: 3px 10px; border-radius: 999px; pointer-events: none; }
+.phone .scroll:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+
+.notes { max-width: 64rem; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.note.warn { background: var(--warn-bg); border-color: transparent; color: var(--warn-ink); }
+.note h3 { margin: 0 0 8px; font-size: 15px; font-weight: 900; }
+.note ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 13px; line-height: 1.7; }
+.note.warn ul { color: var(--warn-ink); }
+.note:not(.warn) ul { color: var(--ink-soft); }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">デザイン案 C</span>
+    <h1>冒険マップ：ゲームのように育てる</h1>
+    <p>成長の5段階を「冒険の道のり」に見立てた、明るいゲーム風の案です。押し込めるような厚みのあるボタン、XPバー、ステージのノードで、勉強をゲームの進行のように見せます。</p>
+    <span class="tool">作成ツール：<b>Google Stitch</b>（画面・配色・キャラ画像すべて Stitch が生成）</span>
+  </header>
+
+  <div class="phones">
+    <figure>
+      <div class="phone"><div class="scroll" tabindex="0" aria-label="ホーム画面（スクロールできます）"><img src="stitch/home.webp" alt="ホーム画面：ラッコのカード、XPバー64%、成長ロードマップ、記録ボタン、最近の記録"></div><span class="hint">枠の中をスクロール</span></div>
+      <figcaption><b>ホーム</b>成長の5段階を曲がりくねった道のノードで表示。今いる段階は金色の星。</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="scroll" tabindex="0" aria-label="勉強を記録するシート"><img src="stitch/record.webp" alt="勉強を記録するシート：45分、時間チップ、科目タグ、ラッコの吹き出し"></div></div>
+      <figcaption><b>記録する</b>＋/−と時間チップで入力。科目タグとラッコの吹き出しで残り時間を予告。</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="scroll" tabindex="0" aria-label="成長したときの画面"><img src="stitch/levelup.webp" alt="成長画面：LEVEL UP、前後の比較、ロードマップ4/5、やったねボタン"></div></div>
+      <figcaption><b>成長した！</b>光の放射と紙吹雪、前後の比較、ロードマップで次の目標を表示。</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="scroll" tabindex="0" aria-label="キャラ選択画面（スクロールできます）"><img src="stitch/select.webp" alt="キャラ選択：4体のカードと性格タグ、引き継ぎの説明、決定ボタン"></div></div>
+      <figcaption><b>キャラ選択</b>カードごとに性格タグとひとこと。決定ボタンで確定する形。</figcaption>
+    </figure>
+  </div>
+
+  <section class="notes">
+    <div class="note warn">
+      <h3>Stitch の出力で気になる点</h3>
+      <ul>
+        <li>キャラの絵は Stitch が別に描いたもので、nanobanana で作った20枚とは絵柄が違う</li>
+        <li>成長画面の「がくせい」が写真風になり、他と絵柄がそろっていない</li>
+        <li>キャラ選択のラッコ画像と、記録シートのアイコンが表示されていない</li>
+        <li>キャラ選択画面で、上のヘッダーとタイトルが重なっている</li>
+      </ul>
+    </div>
+    <div class="note warn">
+      <h3>頼んでいない機能が入っている</h3>
+      <ul>
+        <li>連続日数（14日）、Lv.8 などのプレイヤーレベル</li>
+        <li>下のタブ（マップ・図鑑・記録・統計・設定）</li>
+        <li>着せ替え衣装・図鑑登録などの特典、シェアボタン</li>
+        <li>要件にない機能なので、採用するなら要件に追加するか、外して作る</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>取り入れたいところ</h3>
+      <ul>
+        <li>押し込める立体ボタンと XP バーのゲーム感</li>
+        <li>ロードマップの「済み・いまここ・未解放」の見せ方</li>
+        <li>記録シートの＋/−ボタンと科目タグ</li>
+      </ul>
+    </div>
+  </section>
+</div>
