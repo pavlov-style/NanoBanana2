@@ -1,0 +1,313 @@
+<title>そだてて勉強 ひだまり案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+/* レイアウト：キャラを「ひだまり」の円の中心に置き、成長リングで囲む。スマホ4画面を横に並べて見比べる */
+:root {
+  --page: #EEF3EF;        /* ページ地：わずかに緑寄りのグレー */
+  --frame: #2B3532;       /* 端末の枠 */
+  --app: #FBFCFA;         /* アプリ背景 */
+  --surface: #FFFFFF;
+  --ink: #26332F;
+  --ink-soft: #66756F;
+  --line: #E1E8E4;
+  --primary: #2C8C7E;     /* ティール：ボタン・リング */
+  --on-primary: #FFFFFF;
+  --sun: #FFC23D;         /* ひだまりの黄色：段階・お祝い */
+  --sun-soft: #FFF1C9;
+  --habitat: #D3EEEC;     /* ラッコの水辺 */
+  --habitat-2: #BFE5E2;
+  --capy: #F3E6D3; --panda: #F8DCCB; --dolphin: #D3E5F6;
+  --silhouette: brightness(0) opacity(.16);
+  --f-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --f-num: "M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #111715; --frame: #000000; --app: #161E1B; --surface: #202A27; --ink: #E5EEEA; --ink-soft: #9AABA4;
+  --line: #2E3A36; --primary: #6CCDBD; --on-primary: #0E2A25; --sun: #F4BE45; --sun-soft: #3A3220;
+  --habitat: #1E3836; --habitat-2: #24443F; --capy: #3A3127; --panda: #3D2C24; --dolphin: #23344A;
+  --silhouette: brightness(0) invert(1) opacity(.14); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #111715; --frame: #000000; --app: #161E1B; --surface: #202A27; --ink: #E5EEEA; --ink-soft: #9AABA4;
+  --line: #2E3A36; --primary: #6CCDBD; --on-primary: #0E2A25; --sun: #F4BE45; --sun-soft: #3A3220;
+  --habitat: #1E3836; --habitat-2: #24443F; --capy: #3A3127; --panda: #3D2C24; --dolphin: #23344A;
+  --silhouette: brightness(0) invert(1) opacity(.14); color-scheme: dark; }
+
+body { background: var(--page); color: var(--ink); font-family: var(--f-display); font-weight: 500; }
+.wrap { max-width: 1360px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.intro { display: grid; gap: 10px; max-width: 46rem; margin-bottom: 32px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--primary); font-weight: 700; }
+h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 900; margin: 0; text-wrap: balance; }
+.intro p { margin: 0; line-height: 1.8; color: var(--ink-soft); font-size: 15px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.sw { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft);
+  background: var(--surface); border: 1px solid var(--line); padding: 4px 10px 4px 4px; border-radius: 999px; }
+.sw i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+
+.phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; }
+figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+figcaption { font-size: 13px; color: var(--ink-soft); text-align: center; line-height: 1.6; max-width: 300px; }
+figcaption b { color: var(--ink); display: block; font-size: 15px; }
+.phone { box-sizing: border-box; width: 300px; max-width: 100%; height: 640px; border-radius: 42px; border: 10px solid var(--frame);
+  background: var(--app); position: relative; overflow: hidden; box-shadow: 0 20px 40px -24px rgba(20,40,35,.45); }
+.status { height: 30px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px;
+  font-family: var(--f-num); font-size: 11px; font-weight: 800; }
+.body { position: absolute; inset: 30px 0 0; display: flex; flex-direction: column; }
+
+/* ホーム */
+.appbar { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px 0; }
+.appbar .name { font-weight: 900; font-size: 15px; }
+.appbar .total { font-family: var(--f-num); font-size: 11px; color: var(--ink-soft); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.hero { position: relative; width: 196px; height: 196px; margin: 10px auto 0; }
+.hero .sunny { position: absolute; inset: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 70%, var(--habitat-2), var(--habitat) 70%); }
+.hero img { position: absolute; inset: 22px; width: 152px; height: 152px; object-fit: contain; }
+.hero svg { position: absolute; inset: 0; }
+.ring-track { stroke: var(--line); }
+.ring-bar { stroke: var(--primary); }
+.stage-chip { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap;
+  background: var(--sun); color: #3A2A00; font-weight: 900; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
+.who { text-align: center; margin-top: 16px; }
+.who h2 { margin: 0; font-size: 20px; font-weight: 900; }
+.who p { margin: 4px 0 0; font-size: 12px; color: var(--ink-soft); }
+.who p strong { font-family: var(--f-num); color: var(--primary); font-size: 15px; font-weight: 800; }
+.road { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 12px 18px 0; }
+.road .st { display: grid; justify-items: center; gap: 2px; font-size: 9px; color: var(--ink-soft); }
+.road .st img { width: 38px; height: 38px; object-fit: contain; }
+.road .st.future img { filter: var(--silhouette); }
+.road .st.now { color: var(--ink); font-weight: 700; }
+.road .st.now img { width: 44px; height: 44px; background: var(--sun-soft); border-radius: 50%; outline: 2px solid var(--sun); }
+.road .dash { flex: 1; max-width: 12px; height: 2px; background: var(--line); margin-bottom: 20px; }
+.actions { display: grid; gap: 6px; padding: 14px 18px 0; }
+.btn { font: inherit; font-weight: 900; font-size: 14px; border: 0; border-radius: 999px; height: 46px; cursor: pointer;
+  background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.text { background: transparent; color: var(--primary); height: 32px; font-size: 12px; }
+.btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.recent { margin: 8px 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 10px 14px; }
+.recent h3 { margin: 0 0 4px; font-size: 12px; color: var(--ink-soft); font-weight: 700; display: flex; justify-content: space-between; }
+.recent h3 span { font-weight: 500; font-size: 10px; }
+.rec { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12px; }
+.rec:first-of-type { border-top: 0; }
+.tag { font-size: 10px; font-weight: 700; background: var(--habitat); color: var(--ink); border-radius: 6px; padding: 2px 6px; }
+.rec time { color: var(--ink-soft); font-family: var(--f-num); font-size: 11px; }
+.rec .min { font-family: var(--f-num); font-weight: 800; }
+
+/* 記録シート */
+.dim { position: absolute; inset: 0; background: rgba(10,20,18,.42); }
+.ghost { filter: blur(1px); opacity: .7; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 26px 26px 0 0;
+  padding: 10px 20px 22px; display: grid; gap: 14px; }
+.grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto; }
+.sheet h3 { margin: 0; font-size: 17px; font-weight: 900; }
+.minutes { display: flex; align-items: baseline; justify-content: center; gap: 6px; background: var(--app);
+  border: 2px solid var(--primary); border-radius: 18px; padding: 6px 0; }
+.minutes b { font-family: var(--f-num); font-size: 48px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+.minutes span { font-size: 14px; color: var(--ink-soft); }
+.quick { display: flex; gap: 6px; }
+.quick button { flex: 1; font: inherit; font-family: var(--f-num); font-size: 12px; font-weight: 800; height: 32px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--app); color: var(--ink); }
+.quick button.on { background: var(--sun-soft); border-color: var(--sun); }
+.field { display: grid; gap: 4px; font-size: 11px; color: var(--ink-soft); }
+.field input { font: inherit; font-size: 14px; color: var(--ink); background: var(--app); border: 1px solid var(--line);
+  border-radius: 12px; height: 42px; padding: 0 12px; }
+.preview { font-size: 11px; color: var(--ink-soft); text-align: center; }
+.preview b { color: var(--primary); }
+
+/* 成長 */
+.celebrate { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px;
+  background: radial-gradient(circle at 50% 42%, var(--sun-soft), var(--app) 65%); text-align: center; }
+.celebrate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.celebrate .badge { font-size: 12px; font-weight: 900; letter-spacing: .1em; color: #3A2A00; background: var(--sun); padding: 4px 14px; border-radius: 999px; position: relative; }
+.celebrate h2 { margin: 0; font-size: 26px; font-weight: 900; position: relative; }
+.evo { display: flex; align-items: center; gap: 6px; position: relative; }
+.evo .from { width: 70px; height: 70px; opacity: .55; }
+.evo .arrow { color: var(--sun); font-size: 22px; font-weight: 900; }
+.evo .to { width: 150px; height: 150px; }
+.celebrate p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--ink-soft); position: relative; }
+.celebrate .btn { width: 100%; position: relative; }
+
+/* キャラ選択 */
+.select { padding: 18px 16px; display: grid; gap: 12px; }
+.select h2 { margin: 0; font-size: 20px; font-weight: 900; text-wrap: balance; }
+.select > p { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-soft); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pick { position: relative; background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 10px 8px 10px;
+  display: grid; justify-items: center; gap: 4px; }
+.pick .bg { width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; }
+.pick img { width: 92px; height: 92px; object-fit: contain; }
+.pick b { font-size: 14px; font-weight: 900; }
+.pick small { font-size: 10px; color: var(--ink-soft); }
+.pick.on { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+.pick .check { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary);
+  color: var(--on-primary); display: grid; place-items: center; font-size: 13px; font-weight: 900; }
+.note { font-size: 11px; color: var(--ink-soft); background: var(--sun-soft); border-radius: 12px; padding: 8px 10px; line-height: 1.6; }
+
+section.points { max-width: 60rem; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.point { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.point h3 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
+.point p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.bob { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">デザイン案 A</span>
+    <h1>ひだまり：キャラが主役のやさしい画面</h1>
+    <p>キャラクターを日だまりの円の真ん中に置き、まわりのリングで「次の成長までの進み具合」を見せます。画面の情報は少なめにして、開くたびにキャラと目が合うことを大事にした案です。角は大きく丸め、文字も丸ゴシックでそろえています。</p>
+    <div class="swatches" aria-label="配色">
+      <span class="sw"><i style="background:var(--primary)"></i>ティール（操作）</span>
+      <span class="sw"><i style="background:var(--sun)"></i>ひだまり（段階・お祝い）</span>
+      <span class="sw"><i style="background:var(--habitat)"></i>キャラごとの背景色</span>
+      <span class="sw"><i style="background:var(--app);border:1px solid var(--line)"></i>アプリ地</span>
+    </div>
+  </header>
+
+  <div class="phones">
+    <!-- 1. ホーム -->
+    <figure>
+      <div class="phone" role="img" aria-label="ホーム画面のモックアップ">
+        <div class="status"><span>9:41</span><span>●●● 82%</span></div>
+        <div class="body">
+          <div class="appbar"><span class="name">そだてて勉強</span><span class="total">合計 11時間24分</span></div>
+          <div class="hero">
+            <div class="sunny"></div>
+            <img class="bob" src="img/chara_otter_3.webp" alt="">
+            <svg viewBox="0 0 196 196" width="196" height="196" aria-hidden="true">
+              <circle class="ring-track" cx="98" cy="98" r="90" fill="none" stroke-width="9"/>
+              <circle class="ring-bar" cx="98" cy="98" r="90" fill="none" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="361.9 565.5" transform="rotate(-90 98 98)"/>
+            </svg>
+            <span class="stage-chip">段階 3 / 5　こども</span>
+          </div>
+          <div class="who">
+            <h2>ラッコ</h2>
+            <p>次の成長まで あと <strong>3時間36分</strong></p>
+          </div>
+          <div class="road" aria-label="成長の道のり">
+            <div class="st"><img src="img/chara_otter_1.webp" alt="">あかちゃん</div><span class="dash"></span>
+            <div class="st"><img src="img/chara_otter_2.webp" alt="">ちびっこ</div><span class="dash"></span>
+            <div class="st now"><img src="img/chara_otter_3.webp" alt="">こども</div><span class="dash"></span>
+            <div class="st future"><img src="img/chara_otter_4.webp" alt="">？？？</div><span class="dash"></span>
+            <div class="st future"><img src="img/chara_otter_5.webp" alt="">？？？</div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button">＋ 勉強を記録する</button>
+            <button class="btn text" type="button">キャラを変える</button>
+          </div>
+          <div class="recent">
+            <h3>最近の記録 <span>長押しで削除</span></h3>
+            <div class="rec"><span class="tag">数学</span><time>11/29(日) 20:15</time><span class="min">45分</span></div>
+            <div class="rec"><span class="tag">英単語</span><time>11/29(日) 17:30</time><span class="min">30分</span></div>
+            <div class="rec"><span class="tag">理科</span><time>11/28(土) 21:00</time><span class="min">1時間10分</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>ホーム</b>リングが段階内の進み具合（64%）。まだの段階はシルエットで「何になるか」を楽しみに。</figcaption>
+    </figure>
+
+    <!-- 2. 記録 -->
+    <figure>
+      <div class="phone" role="img" aria-label="勉強を記録するシートのモックアップ">
+        <div class="status"><span>9:41</span><span>●●● 82%</span></div>
+        <div class="body ghost">
+          <div class="appbar"><span class="name">そだてて勉強</span><span class="total">合計 11時間24分</span></div>
+          <div class="hero"><div class="sunny"></div><img src="img/chara_otter_3.webp" alt=""></div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h3>勉強を記録</h3>
+          <div class="minutes"><b>45</b><span>分</span></div>
+          <div class="quick">
+            <button type="button">15</button><button type="button">30</button>
+            <button type="button" class="on">45</button><button type="button">60</button><button type="button">90</button>
+          </div>
+          <label class="field">科目・メモ（任意）<input id="a-subject" value="数学" readonly></label>
+          <div class="preview">記録すると次の成長まで <b>あと 2時間51分</b></div>
+          <button class="btn" type="button">記録する</button>
+        </div>
+      </div>
+      <figcaption><b>記録する</b>下から出るシート。よく使う時間はワンタップで入力でき、記録後の残り時間も先に見える。</figcaption>
+    </figure>
+
+    <!-- 3. 成長 -->
+    <figure>
+      <div class="phone" role="img" aria-label="成長したときの画面のモックアップ">
+        <div class="status"><span>9:41</span><span>●●● 82%</span></div>
+        <div class="body">
+          <div class="celebrate">
+            <canvas id="confetti" aria-hidden="true"></canvas>
+            <span class="badge">LEVEL UP</span>
+            <h2>成長しました！</h2>
+            <div class="evo">
+              <img class="from" src="img/chara_otter_3.webp" alt="">
+              <span class="arrow">›</span>
+              <img class="to bob" src="img/chara_otter_4.webp" alt="">
+            </div>
+            <p>ラッコが「がくせい」に成長しました！<br>合計 15時間。この調子でがんばろう。</p>
+            <button class="btn" type="button">やったね</button>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>成長した！</b>ダイアログではなく全画面で。前の姿から新しい姿へ、紙吹雪でお祝い。</figcaption>
+    </figure>
+
+    <!-- 4. キャラ選択 -->
+    <figure>
+      <div class="phone" role="img" aria-label="キャラ選択画面のモックアップ">
+        <div class="status"><span>9:41</span><span>●●● 82%</span></div>
+        <div class="body">
+          <div class="select">
+            <h2>育てるキャラを選んでね</h2>
+            <p>勉強した時間に応じて、5段階に成長します。</p>
+            <div class="grid">
+              <div class="pick on"><span class="check">✓</span><div class="bg" style="background:var(--habitat)"><img src="img/chara_otter_3.webp" alt=""></div><b>ラッコ</b><small>のんびり水の上</small></div>
+              <div class="pick"><div class="bg" style="background:var(--capy)"><img src="img/chara_capybara_3.webp" alt=""></div><b>カピバラ</b><small>マイペース</small></div>
+              <div class="pick"><div class="bg" style="background:var(--panda)"><img src="img/chara_redpanda_3.webp" alt=""></div><b>レッサーパンダ</b><small>がんばりやさん</small></div>
+              <div class="pick"><div class="bg" style="background:var(--dolphin)"><img src="img/chara_dolphin_3.webp" alt=""></div><b>イルカ</b><small>かしこい</small></div>
+            </div>
+            <div class="note">キャラを変えても、これまでの勉強時間（成長）はそのまま引き継がれます。</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>キャラ選択</b>キャラごとに背景色を決め、ホームの日だまりの色にも使う。</figcaption>
+    </figure>
+  </div>
+
+  <section class="points">
+    <div class="point"><h3>向いている人</h3><p>小中学生や、勉強を「楽しく続けたい」人。キャラへの愛着を一番の動機にする。</p></div>
+    <div class="point"><h3>今の実装との違い</h3><p>成長リング、成長の道のり（シルエット）、時間のワンタップ入力、全画面のお祝い、記録シートを追加。</p></div>
+    <div class="point"><h3>Android での作り方</h3><p>リングは CircularProgressIndicator、記録は BottomSheetDialog、お祝いは別の全画面 Activity かダイアログで再現できる。</p></div>
+  </section>
+</div>
+
+<script>
+// 成長画面の紙吹雪。止まった状態でも見えるよう、最初の1フレームを必ず描く
+(function () {
+  const c = document.getElementById('confetti');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight;
+  c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
+  const colors = ['#FFC23D', '#2C8C7E', '#F49AA0', '#8CC8F0', '#B6DE7A'];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const bits = Array.from({ length: 46 }, () => ({ x: rnd() * W, y: rnd() * H, r: rnd() * 6.28, s: 3 + rnd() * 4,
+    v: .3 + rnd() * .6, c: colors[Math.floor(rnd() * colors.length)] }));
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const b of bits) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+      ctx.fillRect(-b.s, -b.s / 2, b.s * 2, b.s); ctx.restore(); }
+  };
+  draw();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const tick = () => { for (const b of bits) { b.y += b.v; b.r += .02; if (b.y > H + 8) b.y = -8; } draw(); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+})();
+</script>
